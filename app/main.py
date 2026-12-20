@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from app.routes import health
 
 app = FastAPI(
     title='InfraScan API',
@@ -13,10 +14,6 @@ def home():
         "status":"running"
     }
 
-@app.get('/health')
-def health_check():
-    return{
-        'status':'healthy'
-    }
+app.include_router(health.router)
 
 
