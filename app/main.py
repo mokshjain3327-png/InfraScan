@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.routes import health
+from app.routes import health,images
 
 app = FastAPI(
     title='InfraScan API',
@@ -15,5 +15,5 @@ def home():
     }
 
 app.include_router(health.router)
-
+app.include_router(images.router)
 
